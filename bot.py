@@ -208,6 +208,38 @@ MARKET_TEXT = (
     "🛒 *Your Market, Your Connection!*"
 )
 
+ADVERTISE_TEXT = (
+    "📢 *ADVERTISE WITH US – TISSIR HUB*\n\n"
+    "*Grow Your Reach, Connect with Your Audience!*\n\n"
+    "ንግድዎን፣ አገልግሎትዎን ወይም ማስታወቂያዎን በTISSIR HUB ያስተዋውቁ!\n\n"
+    "TISSIR HUB ንግዶች፣ ተቋማት፣ አገልግሎት ሰጪዎችና ግለሰቦች መልዕክታቸውን ለተገቢው ተመልካች በቀላሉ እንዲያደርሱ የሚያግዝ የማስታወቂያና ግንኙነት መድረክ ነው።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📣 *1. የማስታወቂያ አማራጮቻችን*\n\n"
+    "🔹 *Business & Brand Promotion*\n"
+    "የንግድ ተቋማት፣ ሱቆች፣ ሆቴሎችና አገልግሎት ሰጪዎች ማስተዋወቂያ\n\n"
+    "🔹 *Product & Market Ads*\n"
+    "የምርትና የገበያ ማስታወቂያዎች\n\n"
+    "🔹 *Vacancy & Training Announcements*\n"
+    "የሥራ ማስታወቂያዎች፣ ስልጠናዎችና የዝውውር ጥሪዎች\n\n"
+    "🔹 *Health & Service Highlights*\n"
+    "የጤና፣ የትራንስፖርትና የኤጀንሲ አገልግሎት ማስተዋወቂያዎች\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📌 *2. እንዴት ማስተዋወቅ ይቻላል?*\n\n"
+    "1️⃣ ማስታወቂያ የሚፈልጉትን ምርት ወይም አገልግሎት ይግለጹ።\n\n"
+    "2️⃣ የማስታወቂያውን ጽሁፍ፣ ፎቶ ወይም ዝርዝር መረጃ ያዘጋጁ።\n\n"
+    "3️⃣ የሚፈልጉትን ቆይታና ዝርዝር ሁኔታ ይጠይቁ።\n\n"
+    "4️⃣ TISSIR HUB ተስማሚ የማስተዋወቂያ አማራጭ ያመቻችልዎታል።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📩 *3. ለማስታወቂያ ጥያቄና ትብብር*\n\n"
+    "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
+    "👉 https://t.me/Ged19Ta\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
+    "የሚቀርቡ ማስታወቂያዎች ሕጋዊና ተገቢነታቸው የተረጋገጠ መሆን አለባቸው። TISSIR HUB ለማስታወቂያዎች ይዘትና ግብይት ተገቢውን ጥንቃቄ ማድረግን ያበረታታል።\n\n"
+    "*TISSIR HUB*\n\n"
+    "📢 *Your Brand, Our Connection!*"
+)
+
 @bot.message_handler(commands=["start", "menu"])
 def send_menu(message):
     bot.send_message(
@@ -239,11 +271,7 @@ def handle_menu_callback(call):
         btn_text = "💬 Admin ያነጋግሩ (Market)"
 
     elif data == "menu_ads":
-        text = (
-            "📢 *ADVERTISE WITH US*\n\n"
-            "ንግድዎን ወይም አገልግሎትዎን ለማስተዋወቅ የTISSIR HUB Admin ያነጋግሩ፦\n"
-            "👉 https://t.me/Ged19Ta"
-        )
+        text = ADVERTISE_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Advertise)"
 
     else:
