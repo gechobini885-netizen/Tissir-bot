@@ -8,6 +8,7 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(BOT_TOKEN)
 
 ADMIN_URL = "https://t.me/Ged19Ta"
+ADMIN_PHONE = "0904301401"
 
 app = Flask(__name__)
 
@@ -34,6 +35,23 @@ def welcome_text():
     return (
         "🌟 *እንኳን ወደ TISSIR HUB በደህና መጡ!*\n\n"
         "የሚፈልጉትን አገልግሎት ከታች ካሉት አዝራሮች ይምረጡ።"
+    )
+
+def format_member_mention(member):
+    first_name = member.first_name or "አዲስ አባል"
+    safe_name = first_name.replace("[", "").replace("]", "")
+    if member.id:
+        return f"[{safe_name}](tg://user?id={member.id})"
+    return f"*{safe_name}*"
+
+def new_member_welcome_text(member):
+    mention = format_member_mention(member)
+    return (
+        f"🎉 *እንኳን ወደ TISSIR HUB በደህና መጡ {mention}!*\n\n"
+        "የሚፈልጉትን አገልግሎት ከታች ባሉት አዝራሮች ይምረጡ ወይም `/menu` ይላኩ።\n\n"
+        "📩 አድሚን:\n"
+        f"👉 {ADMIN_URL}\n"
+        f"📞 ስልክ: {ADMIN_PHONE}"
     )
 
 TRANSPORT_AGENCY_TEXT = (
@@ -67,7 +85,8 @@ TRANSPORT_AGENCY_TEXT = (
     "━━━━━━━━━━━━━━\n\n"
     "📩 *4. ለተጨማሪ መረጃ፣ ጥያቄና ትብብር*\n\n"
     "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
-    "👉 https://t.me/Ged19Ta\n\n"
+    "👉 https://t.me/Ged19Ta\n"
+    "📞 ስልክ: 0904301401\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
     "TISSIR AGENCY የማገናኛና የማመቻቸት አገልግሎት መድረክ ነው። የሚቀርቡ አገልግሎቶች በአግባቡ ፈቃድ ባገኙ አገልግሎት ሰጪዎች ይከናወናሉ። የውክልናና የሕጋዊ ጉዳዮች አገልግሎቶችም በሕጉ መሠረት ይፈጸማሉ።\n\n"
@@ -112,7 +131,8 @@ JOBS_TEXT = (
     "━━━━━━━━━━━━━━\n\n"
     "📩 *4. ለተጨማሪ መረጃ፣ ለሥራ ማስታወቂያና ለዝውውር ጥያቄ*\n\n"
     "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
-    "👉 https://t.me/Ged19Ta\n\n"
+    "👉 https://t.me/Ged19Ta\n"
+    "📞 ስልክ: 0904301401\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
     "የሥራ ማስታወቂያዎችና የዝውውር ጥያቄዎች ከመታተማቸው በፊት የመረጃ ማረጋገጫ ይደረግባቸዋል።\n\n"
@@ -155,7 +175,8 @@ HEALTH_CPD_TEXT = (
     "━━━━━━━━━━━━━━\n\n"
     "📩 *ለተጨማሪ መረጃ፣ ጥያቄና ትብብር*\n\n"
     "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
-    "👉 https://t.me/Ged19Ta\n\n"
+    "👉 https://t.me/Ged19Ta\n"
+    "📞 ስልክ: 0904301401\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
     "TISSIR HEALTH & CPD የማገናኛና የመረጃ ማቅረቢያ መድረክ ነው። በቀጥታ የሕክምና ምርመራ፣ ሕክምና ወይም የመድኃኒት ሽያጭ አያከናውንም።\n\n"
@@ -174,7 +195,7 @@ MARKET_TEXT = (
     "🔹 ልብስ፣ ጫማና የፋሽን እቃዎች\n"
     "🔹 ሞባይል ስልኮችና ኤሌክትሮኒክስ\n"
     "🔹 የቤትና የቢሮ እቃዎች\n"
-    "🔹 የግብርና ምርቶች\n"
+    "🔹 የግብርርና ምርቶች\n"
     "🔹 የእንስሳት ግብይት\n"
     "🔹 ተሽከርካሪዎችና መለዋወጫዎች\n"
     "🔹 የቤት፣ የመሬትና የንግድ ቦታ ማስታወቂያዎች\n"
@@ -198,7 +219,8 @@ MARKET_TEXT = (
     "━━━━━━━━━━━━━━\n\n"
     "📩 *4. ለማስታወቂያ፣ ለግብይትና ለተጨማሪ መረጃ*\n\n"
     "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
-    "👉 https://t.me/Ged19Ta\n\n"
+    "👉 https://t.me/Ged19Ta\n"
+    "📞 ስልክ: 0904301401\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
     "TISSIR MARKET ገዢና ሻጭን የሚያገናኝ የገበያ መድረክ ነው። ቀጥተኛ ሽያጭና ግዢ አያከናውንም።\n\n"
@@ -228,17 +250,31 @@ ADVERTISE_TEXT = (
     "1️⃣ ማስታወቂያ የሚፈልጉትን ምርት ወይም አገልግሎት ይግለጹ።\n\n"
     "2️⃣ የማስታወቂያውን ጽሁፍ፣ ፎቶ ወይም ዝርዝር መረጃ ያዘጋጁ።\n\n"
     "3️⃣ የሚፈልጉትን ቆይታና ዝርዝር ሁኔታ ይጠይቁ።\n\n"
-    "4️⃣ TISSIR HUB ተስማሚ የማስተዋወቂያ አማራጭ ያመቻችልዎታል።\n\n"
+    "4️⃣ TISSIR HUB ተስማሚ የማስታወቂያ አማራጭ ያመቻችልዎታል።\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "📩 *3. ለማስታወቂያ ጥያቄና ትብብር*\n\n"
     "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
-    "👉 https://t.me/Ged19Ta\n\n"
+    "👉 https://t.me/Ged19Ta\n"
+    "📞 ስልክ: 0904301401\n\n"
     "━━━━━━━━━━━━━━\n\n"
     "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
     "የሚቀርቡ ማስታወቂያዎች ሕጋዊና ተገቢነታቸው የተረጋገጠ መሆን አለባቸው። TISSIR HUB ለማስታወቂያዎች ይዘትና ግብይት ተገቢውን ጥንቃቄ ማድረግን ያበረታታል።\n\n"
     "*TISSIR HUB*\n\n"
     "📢 *Your Brand, Our Connection!*"
 )
+
+@bot.message_handler(content_types=["new_chat_members"])
+def greet_new_members(message):
+    for member in message.new_chat_members:
+        if member.is_bot and member.username and member.username.lower() == "tssir_bot":
+            continue
+        bot.send_message(
+            message.chat.id,
+            new_member_welcome_text(member),
+            parse_mode="Markdown",
+            reply_markup=build_service_menu(),
+            disable_web_page_preview=True,
+        )
 
 @bot.message_handler(commands=["start", "menu"])
 def send_menu(message):
@@ -309,5 +345,4 @@ def run_bot():
 if __name__ == "__main__":
     threading.Thread(target=run_flask, daemon=True).start()
     run_bot()
-
-    
+                                  
