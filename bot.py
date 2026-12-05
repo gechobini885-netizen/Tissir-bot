@@ -117,6 +117,51 @@ HEALTH_CPD_TEXT = (
     "*TISSIR HUB – Connecting People, Services & Opportunities.*"
 )
 
+MARKET_TEXT = (
+    "🛒 *WELCOME TO TISSIR MARKET*\n\n"
+    "*Your Market, Your Connection!*\n\n"
+    "*ትስስር ገበያ – ገዢና ሻጭን እናገናኛለን!*\n\n"
+    "እንኳን ወደ TISSIR MARKET በደህና መጡ!\n\n"
+    "TISSIR MARKET በመላው ኢትዮጵያ ያሉ ገዢዎችንና ሻጮችን በማገናኘት የተለያዩ ምርቶችንና አገልግሎቶችን ለመግዛትና ለመሸጥ የሚያመቻች የገበያ ማገናኛ መድረክ ነው።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📦 *1. የምናቀርባቸው የገበያ ዘርፎች*\n\n"
+    "🔹 ልብስ፣ ጫማና የፋሽን እቃዎች\n"
+    "🔹 ሞባይል ስልኮችና ኤሌክትሮኒክስ\n"
+    "🔹 የቤትና የቢሮ እቃዎች\n"
+    "🔹 የግብርና ምርቶች\n"
+    "🔹 የእንስሳት ግብይት\n"
+    "🔹 ተሽከርካሪዎችና መለዋወጫዎች\n"
+    "🔹 የቤት፣ የመሬትና የንግድ ቦታ ማስታወቂያዎች\n"
+    "🔹 ሌሎች ሕጋዊ ምርቶችና አገልግሎቶች\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🤝 *2. እንዴት ይጠቀማሉ?*\n\n"
+    "🧑‍💼 *ሻጭ ከሆኑ፦*\n\n"
+    "1️⃣ የሚሸጡትን እቃ ግልጽ ፎቶ ይላኩ።\n"
+    "2️⃣ የእቃውን ስምና ዝርዝር መረጃ ይጻፉ።\n"
+    "3️⃣ የሽያጭ ዋጋውን ይግለጹ።\n"
+    "4️⃣ ያሉበትን ከተማና የመገናኛ መረጃ ያስቀምጡ።\n\n"
+    "🛍️ *ገዢ ከሆኑ፦*\n\n"
+    "1️⃣ የሚፈልጉትን ምርት ይግለጹ።\n"
+    "2️⃣ የሚፈልጉበትን ከተማ ይጻፉ።\n"
+    "3️⃣ የዋጋ ግምትዎን ይግለጹ።\n"
+    "4️⃣ TISSIR MARKET ተስማሚ ሻጭ እንዲያገኙ ያግዝዎታል።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🌍 *3. የአገልግሎታችን ወሰን*\n\n"
+    "TISSIR MARKET በመላው ኢትዮጵያ ያሉ ገዢዎችንና ሻጮችን ለማገናኘት ይሰራል።\n\n"
+    "ከአዲስ አበባ እስከ ክልል ከተሞች፣ ከአንድ አካባቢ ወደ ሌላ አካባቢ።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📩 *4. ለማስታወቂያ፣ ለግብይትና ለተጨማሪ መረጃ*\n\n"
+    "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
+    "👉 https://t.me/Ged19Ta\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
+    "TISSIR MARKET ገዢና ሻጭን የሚያገናኝ የገበያ መድረክ ነው። ቀጥተኛ ሽያጭና ግዢ አያከናውንም።\n\n"
+    "ከግብይት በፊት የምርቱን ጥራት፣ ሁኔታ፣ ዋጋና የሻጩን ታማኝነት ያረጋግጡ። ክፍያ ከመፈጸምዎ በፊት ተገቢውን ጥንቃቄ ያድርጉ።\n\n"
+    "*TISSIR MARKET*\n"
+    "*Connecting Buyers & Sellers Across Ethiopia.*\n\n"
+    "🛒 *Your Market, Your Connection!*"
+)
+
 @bot.message_handler(commands=["start", "menu"])
 def send_menu(message):
     bot.send_message(
@@ -139,6 +184,10 @@ def handle_menu_callback(call):
         text = HEALTH_CPD_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Health & CPD)"
 
+    elif data == "menu_market":
+        text = MARKET_TEXT
+        btn_text = "💬 Admin ያነጋግሩ (Market)"
+
     elif data == "menu_job":
         text = (
             "💼 *TISSIR JOB*\n\n"
@@ -146,14 +195,6 @@ def handle_menu_callback(call):
             "👉 https://t.me/Ged19Ta"
         )
         btn_text = "💬 Admin ያነጋግሩ (Jobs)"
-
-    elif data == "menu_market":
-        text = (
-            "🛒 *TISSIR MARKET*\n\n"
-            "የግዢና ሽያጭ / የገበያ መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
-            "👉 https://t.me/Ged19Ta"
-        )
-        btn_text = "💬 Admin ያነጋግሩ (Market)"
 
     elif data == "menu_ads":
         text = (
