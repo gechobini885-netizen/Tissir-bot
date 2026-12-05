@@ -23,7 +23,7 @@ def build_service_menu():
     markup = InlineKeyboardMarkup(row_width=1)
     markup.add(
         InlineKeyboardButton("🚕 TISSIR TRANSPORT & AGENCY", callback_data="menu_transport"),
-        InlineKeyboardButton("💼 TISSIR JOB", callback_data="menu_job"),
+        InlineKeyboardButton("💼 TISSIR JOBS", callback_data="menu_job"),
         InlineKeyboardButton("🩺 TISSIR HEALTH & CPD", callback_data="menu_health"),
         InlineKeyboardButton("🛒 TISSIR MARKET", callback_data="menu_market"),
         InlineKeyboardButton("📢 Advertise With Us", callback_data="menu_ads"),
@@ -74,6 +74,52 @@ TRANSPORT_AGENCY_TEXT = (
     "*TISSIR AGENCY*\n\n"
     "🌍 *Your Request, Our Connection!*\n"
     "*Connecting Cities, Services & People Across Ethiopia.*"
+)
+
+JOBS_TEXT = (
+    "💼 *WELCOME TO TISSIR JOBS*\n\n"
+    "*Connecting People with Career Opportunities*\n\n"
+    "እንኳን ወደ TISSIR JOBS በደህና መጡ!\n\n"
+    "TISSIR JOBS ሥራ ፈላጊዎችን፣ ሠራተኞችንና ቀጣሪ ተቋማትን በማገናኘት የተለያዩ የሥራ ዕድሎችን ለማሳወቅና የሙያ እድገትን ለማበረታታት የተዘጋጀ የሥራ ዕድል ማገናኛ መድረክ ነው።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "💼 *1. ዋና ዋና አገልግሎቶቻችን*\n\n"
+    "🔹 *JOB VACANCY | የሥራ ማስታወቂያ*\n"
+    "የተለያዩ የሥራ ማስታወቂያዎችን ማጋራትና ሥራ ፈላጊዎችን ከቀጣሪ ተቋማት ጋር ማገናኘት።\n\n"
+    "🔹 *JOB TRANSFER | የሥራ ዝውውር*\n"
+    "የሥራ ዝውውር ፍላጎት ያላቸውን ሠራተኞች ተመሳሳይ ፍላጎት ካላቸው ሠራተኞች ጋር ማገናኘት።\n\n"
+    "🔹 *CAREER OPPORTUNITIES | የሙያ ዕድሎች*\n"
+    "የሙያ እድገት፣ ስልጠናና አዳዲስ የሥራ ዕድሎችን ማሳወቅ።\n\n"
+    "🔹 *EMPLOYER CONNECTION | ቀጣሪና ሠራተኛ ማገናኘት*\n"
+    "ቀጣሪ ተቋማትን ከተስማሚ የሥራ እጩዎች ጋር ማገናኘት።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📌 *2. እንዴት ይጠቀማሉ?*\n\n"
+    "🧑‍💼 *ሥራ ፈላጊ ከሆኑ፦*\n"
+    "1️⃣ የትምህርት ደረጃዎንና የሙያ ዘርፍዎን ይግለጹ።\n"
+    "2️⃣ የሚፈልጉትን የሥራ ዓይነት ይጻፉ።\n"
+    "3️⃣ የሚፈልጉበትን ከተማ ይግለጹ።\n\n"
+    "🔄 *የሥራ ዝውውር ከፈለጉ፦*\n"
+    "1️⃣ አሁን የሚሠሩበትን ከተማና ተቋም ይግለጹ።\n"
+    "2️⃣ መዛወር የሚፈልጉበትን ቦታ ይጻፉ።\n"
+    "3️⃣ የዝውውር ፍላጎትዎን ይግለጹ።\n\n"
+    "🏢 *ቀጣሪ ተቋም ከሆኑ፦*\n"
+    "1️⃣ የተቋሙን ስም ይግለጹ።\n"
+    "2️⃣ የሚፈልጉትን የሠራተኛ ዓይነት ይጻፉ።\n"
+    "3️⃣ የሥራ መስፈርቶችንና የማመልከቻ መንገዱን ይግለጹ።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🌍 *3. የአገልግሎታችን ወሰን*\n\n"
+    "TISSIR JOBS በመላው ኢትዮጵያ ያሉ ሥራ ፈላጊዎችንና ቀጣሪ ተቋማትን ለማገናኘት ይሰራል።\n\n"
+    "ከአዲስ አበባ እስከ ክልል ከተሞች፤ ለሁሉም የሙያ ዘርፎችና የሥራ እድሎች።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📩 *4. ለተጨማሪ መረጃ፣ ለሥራ ማስታወቂያና ለዝውውር ጥያቄ*\n\n"
+    "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
+    "👉 https://t.me/Ged19Ta\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
+    "የሥራ ማስታወቂያዎችና የዝውውር ጥያቄዎች ከመታተማቸው በፊት የመረጃ ማረጋገጫ ይደረግባቸዋል።\n\n"
+    "TISSIR JOBS የሥራ ዕድሎችን የሚያገናኝ መድረክ እንጂ የቅጥር ወይም የዝውውር ውሳኔ ሰጪ ተቋም አይደለም። ሥራ ፈላጊዎች ማመልከቻ ከማቅረባቸው በፊት የተቋሙንና የሥራ ማስታወቂያውን ትክክለኛነት ያረጋግጡ።\n\n"
+    "*TISSIR JOBS*\n\n"
+    "💼 *Connecting Careers, Creating Opportunities!*\n"
+    "*Your Career, Our Connection.*"
 )
 
 HEALTH_CPD_TEXT = (
@@ -180,6 +226,10 @@ def handle_menu_callback(call):
         text = TRANSPORT_AGENCY_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Transport & Agency)"
 
+    elif data == "menu_job":
+        text = JOBS_TEXT
+        btn_text = "💬 Admin ያነጋግሩ (Jobs)"
+
     elif data == "menu_health":
         text = HEALTH_CPD_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Health & CPD)"
@@ -187,14 +237,6 @@ def handle_menu_callback(call):
     elif data == "menu_market":
         text = MARKET_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Market)"
-
-    elif data == "menu_job":
-        text = (
-            "💼 *TISSIR JOB*\n\n"
-            "የስራ ማስታወቂያ እና የቅጥር መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
-            "👉 https://t.me/Ged19Ta"
-        )
-        btn_text = "💬 Admin ያነጋግሩ (Jobs)"
 
     elif data == "menu_ads":
         text = (
