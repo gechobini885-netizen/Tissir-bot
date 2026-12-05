@@ -7,6 +7,9 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(BOT_TOKEN)
 
+# የ TISSIR HUB የድረ-ገጽ ሊንክህን እዚህ ያስገቡ (ለምሳሌ የ Netlify URL)
+BASE_URL = os.environ.get("TISSIR_WEB_URL", "https://tissir-hub.netlify.app")
+
 app = Flask(__name__)
 
 @app.route("/")
@@ -22,63 +25,99 @@ def build_main_menu():
     markup.add(InlineKeyboardButton("📢 ADVERTISE WITH US", callback_data="menu_ads"))
     return markup
 
+def build_service_markup(url, label="🌐 ድረ-ገጹን ይክፈቱ"):
+    markup = InlineKeyboardMarkup()
+    markup.add(InlineKeyboardButton(label, url=url))
+    markup.add(InlineKeyboardButton("🔙 ወደ ዋናው ሜኑ ተመለስ", callback_data="back_to_main"))
+    return markup
+
 @bot.message_handler(commands=["start", "menu"])
 def send_welcome(message):
     welcome_text = (
-        "እንኳን ወደ TISSIR HUB በደህና መጡ!\n\n"
+        "እንኳን ወደ *TISSIR HUB* በደህና መጡ!\n\n"
         "የሚፈልጉትን አገልግሎት ከታች ካሉት አማራጮች ይምረጡ፦"
     )
-    bot.reply_to(message, welcome_text, reply_markup=build_main_menu())
+    bot.send_message(
+        message.chat.id,
+        welcome_text,
+        parse_mode="Markdown",
+        reply_markup=build_main_menu()
+    )
 
 @bot.callback_query_handler(func=lambda call: True)
 def handle_menu_callback(call):
     bot.answer_callback_query(call.id)
     data = call.data
+    user_name = call.from_user.first_name or "ተጠቃሚ"
+    chat_id = call.message.chat.id
+
+    if data == "back_to_main":
+        bot.send_message(
+            chat_id,
+            "ዋናው የ *TISSIR HUB* ሜኑ፦",
+            parse_mode="Markdown",
+            reply_markup=build_main_menu()
+        )
+        return
 
     if data == "menu_transport":
         text = (
-            "🚗 TISSIR TRANSPORT & AGENCY\n\n"
-            "የትራንስፖርት እና የኤጀንሲ አገልግሎት መረጃዎች እዚህ ይቀርባሉ።\n"
-            "ዝርዝር ፍላጎትዎን ወይም ጥያቄዎን በመልዕክት ይላኩልን።"
+            f"🚗 *TISSIR TRANSPORT & AGENCY* ({user_name})\n\n"
+            "• የትራንስፖርት አገልግሎት እና የኤጀንሲ መረጃ ማዕከል።\n"
+            "• ፍላጎትዎን ሲልኩ፦ መነሻና መድረሻ ቦታ፣ የተሽከርካሪ/አገልግሎት ዓይነት እና ስልክ ቁጥር ያካትቱ።"
         )
+        url = f"{BASE_URL}/#transport"
+        btn_text = "🌐 Transport & Agency ገጽ ይክፈቱ"
+
     elif data == "menu_job":
         text = (
-            "💼 TISSIR JOB (ቅጥር እና ዝውውር)\n\n"
-            "የቅጥር ማስታወቂያዎች እና የዝውውር ጥያቄ/መረጃ ክፍል።\n"
-            "የሚፈልጉትን ሙያ ወይም ዝውውር ዝርዝር ይላኩ።"
+            f"💼 *TISSIR JOB (ቅጥር እና ዝውውር)* ({user_name})\n\n"
+            "• ክፍት የስራ ማስታወቂያዎች፣ የቅጥር ጥሪዎች እና የዝውውር ፍላጎት ማስተናገጃ።\n"
+            "• መረጃ ሲልኩ፦ የሙያ ዘርፍ፣ የትምህርት/ልምድ ደረጃ፣ ቦታ (ቅጥር ወይም ዝውውር) ይግለጹ።"
         )
+        url = f"{BASE_URL}/#job"
+        btn_text = "🌐 Job & Transfer ገጽ ይክፈቱ"
+
     elif data == "menu_health":
         text = (
-            "🏥 TISSIR HEALTH & CPD\n\n"
-            "የጤና ባለሙያዎች መረጃ፣ CPD ስልጠናዎች እና ተዛማጅ አገልግሎቶች።\n"
-            "ለበለጠ መረጃ ጥያቄዎን ይላኩልን።"
+            f"🏥 *TISSIR HEALTH & CPD* ({user_name})\n\n"
+            "• ለጤና ባለሙያዎች የሚሆኑ የ CPD ስልጠና መረጃዎች፣ ሙያዊ ሃብቶች እና ተዛማጅ አገልግሎቶች።\n"
+            "• ጥያቄ ሲልኩ፦ ሙያዎን፣ የሚፈልጉትን ስልጠና/ርዕስ እና አስፈላጊ ዝርዝር ይጻፉ።"
         )
+        url = f"{BASE_URL}/#health"
+        btn_text = "🌐 Health & CPD ገጽ ይክፈቱ"
+
     elif data == "menu_market":
         text = (
-            "🛒 TISSIR MARKET\n\n"
-            "ዕቃዎችን እና አገልግሎቶችን የመግዛትና የመሸጥ መረጃ ማዕከል።\n"
-            "የሚሸጡትን ወይም የሚፈልጉትን ነገር ዝርዝር ይላኩ።"
+            f"🛒 *TISSIR MARKET* ({user_name})\n\n"
+            "• ምርቶችንና አገልግሎቶችን በቀላሉ የመግዛትና የመሸጥ መረጃ ማዕከል።\n"
+            "• ማስታወቂያ/ፍላጎት ሲልኩ፦ የዕቃው/አገልግሎቱ ስም፣ ሁኔታ፣ ዋጋ እና የሚገኙበትን ቦታ ይጥቀሱ።"
         )
+        url = f"{BASE_URL}/#market"
+        btn_text = "🌐 TISSIR Market ገጽ ይክፈቱ"
+
     elif data == "menu_ads":
         text = (
-            "📢 ADVERTISE WITH US\n\n"
-            "ምርትዎን፣ አገልግሎትዎን ወይም ማስታወቂያዎን በ TISSIR HUB ለማስተዋወቅ ያነጋግሩን።"
+            f"📢 *ADVERTISE WITH US* ({user_name})\n\n"
+            "• ድርጅትዎን፣ ምርትዎን፣ አገልግሎትዎን ወይም ማስታወቂያዎን በ TISSIR HUB ለማስተዋወቅ።\n"
+            "• ሲያነጋግሩን፦ የማስታወቂያውን ዓይነት፣ የሚፈልጉትን ቆይታ እና የመገናኛ መረጃ ያስቀምጡ።"
         )
+        url = f"{BASE_URL}/#advertise"
+        btn_text = "🌐 Advertise ገጽ ይክፈቱ"
+
     else:
-        text = "እባክዎ ከሜኑ ውስጥ አንድ አማራጭ ይምረጡ።"
+        bot.send_message(chat_id, "እባክዎ ከሜኑ ውስጥ አንድ አማራጭ ይምረጡ።", reply_markup=build_main_menu())
+        return
 
-    bot.send_message(call.message.chat.id, text, reply_markup=build_main_menu())
-
-@bot.message_handler(func=lambda message: True)
-def echo_all(message):
-    bot.reply_to(
-        message,
-        f"መልዕክትዎ ደርሶናል፦ {message.text}\n\nሜኑ ለማየት /start ይበሉ።",
-        reply_markup=build_main_menu()
+    bot.send_message(
+        chat_id,
+        text,
+        parse_mode="Markdown",
+        reply_markup=build_service_markup(url, btn_text)
     )
 
 def run_bot():
-    bot.infinity_polling()
+    bot.infinity_polling(allowed_updates=["message", "callback_query"])
 
 if __name__ == "__main__":
     threading.Thread(target=run_bot, daemon=True).start()
