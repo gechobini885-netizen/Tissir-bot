@@ -7,120 +7,159 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(BOT_TOKEN)
 
-# የ TISSIR HUB የድረ-ገጽ ሊንክህን እዚህ ያስገቡ (ለምሳሌ የ Netlify URL)
-BASE_URL = os.environ.get("TISSIR_WEB_URL", "https://tissir-hub.netlify.app")
+ADMIN_URL = "https://t.me/Ged19Ta"
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "TISSIR HUB Bot is running!"
+    return "TISSIR HUB Bot is running"
 
-def build_main_menu():
-    markup = InlineKeyboardMarkup()
-    markup.add(InlineKeyboardButton("🚗 TISSIR TRANSPORT & AGENCY", callback_data="menu_transport"))
-    markup.add(InlineKeyboardButton("💼 TISSIR JOB (ቅጥር እና ዝውውር)", callback_data="menu_job"))
-    markup.add(InlineKeyboardButton("🏥 TISSIR HEALTH & CPD", callback_data="menu_health"))
-    markup.add(InlineKeyboardButton("🛒 TISSIR MARKET", callback_data="menu_market"))
-    markup.add(InlineKeyboardButton("📢 ADVERTISE WITH US", callback_data="menu_ads"))
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+def build_service_menu():
+    markup = InlineKeyboardMarkup(row_width=1)
+    markup.add(
+        InlineKeyboardButton("🚕 TISSIR TRANSPORT", callback_data="menu_transport"),
+        InlineKeyboardButton("💼 TISSIR JOB", callback_data="menu_job"),
+        InlineKeyboardButton("🩺 TISSIR HEALTH & CPD", callback_data="menu_health"),
+        InlineKeyboardButton("🛒 TISSIR MARKET", callback_data="menu_market"),
+        InlineKeyboardButton("📢 Advertise With Us", callback_data="menu_ads"),
+    )
     return markup
 
-def build_service_markup(url, label="🌐 ድረ-ገጹን ይክፈቱ"):
-    markup = InlineKeyboardMarkup()
-    markup.add(InlineKeyboardButton(label, url=url))
-    markup.add(InlineKeyboardButton("🔙 ወደ ዋናው ሜኑ ተመለስ", callback_data="back_to_main"))
-    return markup
+def welcome_text():
+    return (
+        "🌟 *እንኳን ወደ TISSIR HUB በደህና መጡ!*\n\n"
+        "የሚፈልጉትን አገልግሎት ከታች ካሉት አዝራሮች ይምረጡ።"
+    )
+
+HEALTH_CPD_TEXT = (
+    "🏥🎓 *WELCOME TO TISSIR HEALTH & CPD*\n\n"
+    "*Connecting People with Healthcare & Professionals with Learning*\n\n"
+    "እንኳን ወደ TISSIR HEALTH & CPD በደህና መጡ!\n\n"
+    "TISSIR HEALTH & CPD ማህበረሰቡን ከተለያዩ የጤና አገልግሎት ሰጪዎች ጋር፣ እንዲሁም የጤና ባለሙያዎችን ከተፈቀዱ የቀጣይ ሙያዊ እድገት (CPD) ስልጠናዎች ጋር ለማገናኘት የተቋቋመ መድረክ ነው።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🏥 *1. TISSIR HEALTH | የጤና አገልግሎት*\n\n"
+    "የሚከተሉትን አገልግሎቶች እናገናኛለን፦\n\n"
+    "🔹 Hospitals, Clinics & Specialist Doctors\n"
+    "🔹 Medical Laboratories\n"
+    "🔹 Ultrasound, CT Scan & MRI Centers\n"
+    "🔹 Pharmacies\n"
+    "🔹 Home Healthcare Services\n"
+    "🔹 Ambulance Services\n"
+    "🔹 Medical Appointment Assistance\n\n"
+    "🎓 *2. TISSIR CPD | ሙያዊ እድገትና ስልጠና*\n\n"
+    "ለጤና ባለሙያዎች የሚከተሉትን እድሎች እናቀርባለን፦\n\n"
+    "🔹 Accredited CPD Training Opportunities\n"
+    "🔹 Online & Face-to-Face Trainings\n"
+    "🔹 Medical Laboratory Training\n"
+    "🔹 Nursing & Midwifery Training\n"
+    "🔹 Pharmacy Training\n"
+    "🔹 Public Health & Medical/Health Officer Training\n"
+    "🔹 Professional Development Opportunities\n"
+    "🔹 CPD Registration Assistance\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📌 *እንዴት ይጠቀማሉ?*\n\n"
+    "1️⃣ የሚፈልጉትን የጤና አገልግሎት ወይም የCPD ስልጠና ይግለጹ።\n\n"
+    "2️⃣ ያሉበትን ከተማ ወይም አካባቢ ይጻፉ።\n\n"
+    "3️⃣ TISSIR HUB ተስማሚ የአገልግሎት ወይም የስልጠና አቅራቢ መረጃ እንዲያገኙ ያግዝዎታል።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📩 *ለተጨማሪ መረጃ፣ ጥያቄና ትብብር*\n\n"
+    "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
+    "👉 https://t.me/Ged19Ta\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
+    "TISSIR HEALTH & CPD የማገናኛና የመረጃ ማቅረቢያ መድረክ ነው። በቀጥታ የሕክምና ምርመራ፣ ሕክምና ወይም የመድኃኒት ሽያጭ አያከናውንም።\n\n"
+    "የCPD ክሬዲትና ሰርተፊኬት የሚሰጡት ተገቢውን ፈቃድ ባገኙ አቅራቢዎች ብቻ ነው።\n\n"
+    "*TISSIR HUB – Connecting People, Services & Opportunities.*"
+)
 
 @bot.message_handler(commands=["start", "menu"])
-def send_welcome(message):
-    welcome_text = (
-        "እንኳን ወደ *TISSIR HUB* በደህና መጡ!\n\n"
-        "የሚፈልጉትን አገልግሎት ከታች ካሉት አማራጮች ይምረጡ፦"
-    )
+def send_menu(message):
     bot.send_message(
         message.chat.id,
-        welcome_text,
+        welcome_text(),
         parse_mode="Markdown",
-        reply_markup=build_main_menu()
+        reply_markup=build_service_menu(),
     )
 
-@bot.callback_query_handler(func=lambda call: True)
+@bot.callback_query_handler(func=lambda call: call.data.startswith("menu_"))
 def handle_menu_callback(call):
-    bot.answer_callback_query(call.id)
-    data = call.data
-    user_name = call.from_user.first_name or "ተጠቃሚ"
     chat_id = call.message.chat.id
+    data = call.data
 
-    if data == "back_to_main":
-        bot.send_message(
-            chat_id,
-            "ዋናው የ *TISSIR HUB* ሜኑ፦",
-            parse_mode="Markdown",
-            reply_markup=build_main_menu()
-        )
-        return
+    if data == "menu_health":
+        text = HEALTH_CPD_TEXT
+        btn_text = "💬 Admin ያነጋግሩ (Health & CPD)"
 
-    if data == "menu_transport":
+    elif data == "menu_transport":
         text = (
-            f"🚗 *TISSIR TRANSPORT & AGENCY* ({user_name})\n\n"
-            "• የትራንስፖርት አገልግሎት እና የኤጀንሲ መረጃ ማዕከል።\n"
-            "• ፍላጎትዎን ሲልኩ፦ መነሻና መድረሻ ቦታ፣ የተሽከርካሪ/አገልግሎት ዓይነት እና ስልክ ቁጥር ያካትቱ።"
+            "🚕 *TISSIR TRANSPORT*\n\n"
+            "የትራንስፖርት እና የጉዞ መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
+            "👉 https://t.me/Ged19Ta"
         )
-        url = f"{BASE_URL}/#transport"
-        btn_text = "🌐 Transport & Agency ገጽ ይክፈቱ"
+        btn_text = "💬 Admin ያነጋግሩ (Transport)"
 
     elif data == "menu_job":
         text = (
-            f"💼 *TISSIR JOB (ቅጥር እና ዝውውር)* ({user_name})\n\n"
-            "• ክፍት የስራ ማስታወቂያዎች፣ የቅጥር ጥሪዎች እና የዝውውር ፍላጎት ማስተናገጃ።\n"
-            "• መረጃ ሲልኩ፦ የሙያ ዘርፍ፣ የትምህርት/ልምድ ደረጃ፣ ቦታ (ቅጥር ወይም ዝውውር) ይግለጹ።"
+            "💼 *TISSIR JOB*\n\n"
+            "የስራ ማስታወቂያ እና የቅጥር መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
+            "👉 https://t.me/Ged19Ta"
         )
-        url = f"{BASE_URL}/#job"
-        btn_text = "🌐 Job & Transfer ገጽ ይክፈቱ"
-
-    elif data == "menu_health":
-        text = (
-            f"🏥 *TISSIR HEALTH & CPD* ({user_name})\n\n"
-            "• ለጤና ባለሙያዎች የሚሆኑ የ CPD ስልጠና መረጃዎች፣ ሙያዊ ሃብቶች እና ተዛማጅ አገልግሎቶች።\n"
-            "• ጥያቄ ሲልኩ፦ ሙያዎን፣ የሚፈልጉትን ስልጠና/ርዕስ እና አስፈላጊ ዝርዝር ይጻፉ።"
-        )
-        url = f"{BASE_URL}/#health"
-        btn_text = "🌐 Health & CPD ገጽ ይክፈቱ"
+        btn_text = "💬 Admin ያነጋግሩ (Jobs)"
 
     elif data == "menu_market":
         text = (
-            f"🛒 *TISSIR MARKET* ({user_name})\n\n"
-            "• ምርቶችንና አገልግሎቶችን በቀላሉ የመግዛትና የመሸጥ መረጃ ማዕከል።\n"
-            "• ማስታወቂያ/ፍላጎት ሲልኩ፦ የዕቃው/አገልግሎቱ ስም፣ ሁኔታ፣ ዋጋ እና የሚገኙበትን ቦታ ይጥቀሱ።"
+            "🛒 *TISSIR MARKET*\n\n"
+            "የግዢና ሽያጭ / የገበያ መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
+            "👉 https://t.me/Ged19Ta"
         )
-        url = f"{BASE_URL}/#market"
-        btn_text = "🌐 TISSIR Market ገጽ ይክፈቱ"
+        btn_text = "💬 Admin ያነጋግሩ (Market)"
 
     elif data == "menu_ads":
         text = (
-            f"📢 *ADVERTISE WITH US* ({user_name})\n\n"
-            "• ድርጅትዎን፣ ምርትዎን፣ አገልግሎትዎን ወይም ማስታወቂያዎን በ TISSIR HUB ለማስተዋወቅ።\n"
-            "• ሲያነጋግሩን፦ የማስታወቂያውን ዓይነት፣ የሚፈልጉትን ቆይታ እና የመገናኛ መረጃ ያስቀምጡ።"
+            "📢 *ADVERTISE WITH US*\n\n"
+            "ንግድዎን ወይም አገልግሎትዎን ለማስተዋወቅ የTISSIR HUB Admin ያነጋግሩ፦\n"
+            "👉 https://t.me/Ged19Ta"
         )
-        url = f"{BASE_URL}/#advertise"
-        btn_text = "🌐 Advertise ገጽ ይክፈቱ"
+        btn_text = "💬 Admin ያነጋግሩ (Advertise)"
 
     else:
-        bot.send_message(chat_id, "እባክዎ ከሜኑ ውስጥ አንድ አማራጭ ይምረጡ።", reply_markup=build_main_menu())
+        bot.answer_callback_query(call.id, "አማራጭ አልተገኘም")
         return
 
+    detail_markup = InlineKeyboardMarkup(row_width=1)
+    detail_markup.add(
+        InlineKeyboardButton(btn_text, url=ADMIN_URL),
+        InlineKeyboardButton("⬅️ ወደ ዋናው ሜኑ ተመለስ", callback_data="back_main"),
+    )
+
+    bot.answer_callback_query(call.id)
     bot.send_message(
         chat_id,
         text,
         parse_mode="Markdown",
-        reply_markup=build_service_markup(url, btn_text)
+        reply_markup=detail_markup,
+        disable_web_page_preview=True,
+    )
+
+@bot.callback_query_handler(func=lambda call: call.data == "back_main")
+def back_to_main_menu(call):
+    bot.answer_callback_query(call.id)
+    bot.send_message(
+        call.message.chat.id,
+        welcome_text(),
+        parse_mode="Markdown",
+        reply_markup=build_service_menu(),
     )
 
 def run_bot():
-    bot.infinity_polling(allowed_updates=["message", "callback_query"])
+    bot.infinity_polling(skip_pending=True)
 
 if __name__ == "__main__":
-    threading.Thread(target=run_bot, daemon=True).start()
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port)
+    threading.Thread(target=run_flask, daemon=True).start()
+    run_bot()
     
