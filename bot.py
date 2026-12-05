@@ -22,7 +22,7 @@ def run_flask():
 def build_service_menu():
     markup = InlineKeyboardMarkup(row_width=1)
     markup.add(
-        InlineKeyboardButton("🚕 TISSIR TRANSPORT", callback_data="menu_transport"),
+        InlineKeyboardButton("🚕 TISSIR TRANSPORT & AGENCY", callback_data="menu_transport"),
         InlineKeyboardButton("💼 TISSIR JOB", callback_data="menu_job"),
         InlineKeyboardButton("🩺 TISSIR HEALTH & CPD", callback_data="menu_health"),
         InlineKeyboardButton("🛒 TISSIR MARKET", callback_data="menu_market"),
@@ -35,6 +35,46 @@ def welcome_text():
         "🌟 *እንኳን ወደ TISSIR HUB በደህና መጡ!*\n\n"
         "የሚፈልጉትን አገልግሎት ከታች ካሉት አዝራሮች ይምረጡ።"
     )
+
+TRANSPORT_AGENCY_TEXT = (
+    "🌍 *WELCOME TO TISSIR AGENCY*\n\n"
+    "*Your Request, Our Connection!*\n\n"
+    "ከየትም ሆነው የሚፈልጉትን እናመቻችልዎታለን!\n\n"
+    "እንኳን ወደ TISSIR AGENCY በደህና መጡ!\n\n"
+    "TISSIR AGENCY በመላው ኢትዮጵያ ከአንድ ከተማ ሆነው በሌላ ከተማ ያሉ የተለያዩ አገልግሎቶችን እንዲያገኙ የሚያገናኝና የሚያመቻች የአገልግሎት መድረክ ነው።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🌐 *1. የምናመቻቻቸው አገልግሎቶች*\n\n"
+    "🏨 *Hotel & Accommodation*\n"
+    "- የሆቴልና የመኝታ ቦታ መፈለግና ማስያዝ\n\n"
+    "🛺 *Transport Services*\n"
+    "- ባጃጅና የተለያዩ የትራንስፖርት አማራጮችን ማገናኘት\n\n"
+    "📦 *Shopping & Delivery*\n"
+    "- እቃ መፈለግ፣ መግዛትና ማጓጓዝ ማመቻቸት\n\n"
+    "🤝 *Agency & Representation*\n"
+    "- የውክልናና የተለያዩ ሕጋዊ ጉዳዮችን ማመቻቸት\n\n"
+    "📍 *City-to-City Services*\n"
+    "- በሌሎች ከተሞች ያሉ አገልግሎቶችን መፈለግና ማገናኘት\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📌 *2. እንዴት ይጠቀማሉ?*\n\n"
+    "1️⃣ የሚፈልጉትን አገልግሎት በግልጽ ይግለጹ።\n\n"
+    "2️⃣ አገልግሎቱን የሚፈልጉበትን ከተማ ይግለጹ።\n\n"
+    "3️⃣ የሚፈልጉትን ቀን፣ ጊዜና ሌሎች አስፈላጊ ዝርዝሮች ይላኩ።\n\n"
+    "4️⃣ TISSIR AGENCY ተስማሚ አማራጮችን እንዲያገኙ ያግዝዎታል።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "🌍 *3. የአገልግሎታችን ወሰን*\n\n"
+    "TISSIR AGENCY በመላው ኢትዮጵያ ያሉ ከተሞችንና አገልግሎት ሰጪዎችን ለማገናኘት ይሰራል።\n\n"
+    "ከአዲስ አበባ እስከ ክልል ከተሞች፤ ከአንድ አካባቢ ወደ ሌላ አካባቢ።\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "📩 *4. ለተጨማሪ መረጃ፣ ጥያቄና ትብብር*\n\n"
+    "የTISSIR HUB Admin ያነጋግሩ፦\n\n"
+    "👉 https://t.me/Ged19Ta\n\n"
+    "━━━━━━━━━━━━━━\n\n"
+    "⚠️ *አስፈላጊ ማሳሰቢያ*\n\n"
+    "TISSIR AGENCY የማገናኛና የማመቻቸት አገልግሎት መድረክ ነው። የሚቀርቡ አገልግሎቶች በአግባቡ ፈቃድ ባገኙ አገልግሎት ሰጪዎች ይከናወናሉ። የውክልናና የሕጋዊ ጉዳዮች አገልግሎቶችም በሕጉ መሠረት ይፈጸማሉ።\n\n"
+    "*TISSIR AGENCY*\n\n"
+    "🌍 *Your Request, Our Connection!*\n"
+    "*Connecting Cities, Services & People Across Ethiopia.*"
+)
 
 HEALTH_CPD_TEXT = (
     "🏥🎓 *WELCOME TO TISSIR HEALTH & CPD*\n\n"
@@ -91,17 +131,13 @@ def handle_menu_callback(call):
     chat_id = call.message.chat.id
     data = call.data
 
-    if data == "menu_health":
+    if data == "menu_transport":
+        text = TRANSPORT_AGENCY_TEXT
+        btn_text = "💬 Admin ያነጋግሩ (Transport & Agency)"
+
+    elif data == "menu_health":
         text = HEALTH_CPD_TEXT
         btn_text = "💬 Admin ያነጋግሩ (Health & CPD)"
-
-    elif data == "menu_transport":
-        text = (
-            "🚕 *TISSIR TRANSPORT*\n\n"
-            "የትራንስፖርት እና የጉዞ መረጃ ለማግኘት የTISSIR HUB Admin ያነጋግሩ፦\n"
-            "👉 https://t.me/Ged19Ta"
-        )
-        btn_text = "💬 Admin ያነጋግሩ (Transport)"
 
     elif data == "menu_job":
         text = (
