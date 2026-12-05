@@ -24,7 +24,8 @@ def echo_all(message):
     bot.reply_to(message, f"መልዕክትዎ ደርሶናል፦ {message.text}")
 
 def run_bot():
-    bot.infinity_polling(non_stop=True)
+            bot.infinity_polling()
+    
 
 if __name__ == "__main__":
     threading.Thread(target=run_bot, daemon=True).start()
